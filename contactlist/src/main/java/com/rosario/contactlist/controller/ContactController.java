@@ -4,6 +4,11 @@ import com.rosario.contactlist.dto.ContactDTO;
 import com.rosario.contactlist.entity.Contact;
 import com.rosario.contactlist.service.ContactServices;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.hateoas.EntityModel;
+import org.springframework.hateoas.PagedModel;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,14 +23,27 @@ public class ContactController {
     ContactServices service;
 
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Contact> findAll() {
-        return service.findAll();
+    public ResponseEntity<PagedModel<EntityModel<ContactDTO>>> findAll(
+            @RequestParam(value = "page", defaultValue = "0") Integer page,
+            @RequestParam(value = "size", defaultValue = "10") Integer size,
+            @RequestParam(value = "direction", defaultValue = "asc") String direction
+    ) {
+        var sortDirection = "desc".equalsIgnoreCase(direction) ? Sort.Direction.DESC : Sort.Direction.ASC;
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortDirection, "name"));
+        return ResponseEntity.ok(service.findAll(pageable));
     }
 
-    @GetMapping(value = "/findContactByName/{name}"
-            , produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<ContactDTO> findContactByName(@PathVariable("name") String name) {
-        return service.findContactByName(name);
+    @GetMapping(value = "/findContactByName/{name}", produces =
+            MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<PagedModel<EntityModel<ContactDTO>>> findContactByName(
+            @PathVariable("name") String name,
+            @RequestParam(value = "page", defaultValue = "0") Integer page,
+            @RequestParam(value = "size", defaultValue = "10") Integer size,
+            @RequestParam(value = "direction", defaultValue = "asc") String direction
+    ) {
+        var sortDirection = "desc".equalsIgnoreCase(direction) ? Sort.Direction.DESC : Sort.Direction.ASC;
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortDirection, "name"));
+        return ResponseEntity.ok(service.findContactByName(name, pageable));
     }
 
     @GetMapping(value = "/{id}"
@@ -47,7 +65,7 @@ public class ContactController {
     }
 
     @DeleteMapping(value = "/{id}")
-    public ResponseEntity<?> update(@PathVariable("id") Long id){
+    public ResponseEntity<?> delete(@PathVariable("id") Long id){
         service.delete(id);
         return ResponseEntity.noContent().build();
     }
