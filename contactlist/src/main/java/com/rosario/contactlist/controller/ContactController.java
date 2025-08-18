@@ -1,7 +1,7 @@
 package com.rosario.contactlist.controller;
 
+import com.rosario.contactlist.docs.ContactControllerDocs;
 import com.rosario.contactlist.dto.ContactDTO;
-import com.rosario.contactlist.entity.Contact;
 import com.rosario.contactlist.service.ContactServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
@@ -13,11 +13,9 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/contactlist/v1")
-public class ContactController {
+public class ContactController implements ContactControllerDocs {
 
     @Autowired
     ContactServices service;
