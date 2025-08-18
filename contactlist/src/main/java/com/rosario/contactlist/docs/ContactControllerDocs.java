@@ -67,7 +67,7 @@ public interface ContactControllerDocs {
             @RequestParam(value = "direction", defaultValue = "asc") String direction
     );
 
-    @Operation(summary = "Find a Contact",
+    @Operation(summary = "Find a Contact by Id",
             description = "Find a specific Contact by your Id",
             tags = {"contacts"},
             responses = {
