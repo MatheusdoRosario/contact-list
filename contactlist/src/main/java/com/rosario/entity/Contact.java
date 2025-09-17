@@ -1,4 +1,4 @@
-package com.rosario.contactlist.entity;
+package com.rosario.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

@@ -1,4 +1,4 @@
-package com.rosario.contactlist;
+package com.rosario;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

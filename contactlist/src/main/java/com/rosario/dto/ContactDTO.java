@@ -1,10 +1,11 @@
-package com.rosario.contactlist.dto;
+package com.rosario.dto;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.hateoas.RepresentationModel;
+import org.springframework.hateoas.server.core.Relation;
 
 import java.io.Serializable;
 
@@ -12,6 +13,7 @@ import java.io.Serializable;
 @Setter
 @NoArgsConstructor
 @EqualsAndHashCode
+@Relation(collectionRelation = "contacts")
 public class ContactDTO extends RepresentationModel<ContactDTO> implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -23,5 +25,4 @@ public class ContactDTO extends RepresentationModel<ContactDTO> implements Seria
     private Long phoneNumber;
     private String email;
     private String logradouro;
-
 }

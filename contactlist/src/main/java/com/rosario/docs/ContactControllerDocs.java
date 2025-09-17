@@ -1,6 +1,6 @@
-package com.rosario.contactlist.docs;
+package com.rosario.docs;
 
-import com.rosario.contactlist.dto.ContactDTO;
+import com.rosario.dto.ContactDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;

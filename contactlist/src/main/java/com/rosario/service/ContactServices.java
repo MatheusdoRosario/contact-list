@@ -1,9 +1,10 @@
-package com.rosario.contactlist.service;
+package com.rosario.service;
 
-import com.rosario.contactlist.controller.ContactController;
-import com.rosario.contactlist.dto.ContactDTO;
-import com.rosario.contactlist.entity.Contact;
-import com.rosario.contactlist.repository.ContactRepository;
+import com.rosario.controller.ContactController;
+import com.rosario.dto.ContactDTO;
+import com.rosario.entity.Contact;
+import com.rosario.exception.RequiredObjectsIsNullException;
+import com.rosario.repository.ContactRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,9 +17,7 @@ import org.springframework.hateoas.PagedModel;
 import org.springframework.hateoas.server.mvc.WebMvcLinkBuilder;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-
-import static com.rosario.contactlist.mapper.ObjectMapper.parseObject;
+import static com.rosario.mapper.ObjectMapper.parseObject;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
@@ -64,7 +63,7 @@ public class ContactServices {
 
     public ContactDTO create(ContactDTO contact) {
 
-        if (contact == null) throw new IllegalArgumentException();
+        if (contact == null) throw new RequiredObjectsIsNullException();
 
         logger.info("Creating a Contact");
         var entity = parseObject(contact, Contact.class);
@@ -75,7 +74,7 @@ public class ContactServices {
 
     public ContactDTO update(ContactDTO contact){
 
-        if (contact == null) throw new IllegalArgumentException();
+        if (contact == null) throw new RequiredObjectsIsNullException();
 
         logger.info("Updating one Contact");
 

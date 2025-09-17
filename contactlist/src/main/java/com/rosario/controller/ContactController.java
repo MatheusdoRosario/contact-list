@@ -1,8 +1,8 @@
-package com.rosario.contactlist.controller;
+package com.rosario.controller;
 
-import com.rosario.contactlist.docs.ContactControllerDocs;
-import com.rosario.contactlist.dto.ContactDTO;
-import com.rosario.contactlist.service.ContactServices;
+import com.rosario.docs.ContactControllerDocs;
+import com.rosario.dto.ContactDTO;
+import com.rosario.service.ContactServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
